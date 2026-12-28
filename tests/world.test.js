@@ -16,6 +16,6 @@ test('聲納要滿能量才能放，會清彈並穿透所有敵人', () => {
 test('零件需求逐級加一：1、2、3、4 個升到滿級', () => { const w = quiet(); const got = []; for (let i = 0; i < 10; i++) { w.take({ kind: 'part' }); got.push(w.p.lv); } assert.deepEqual(got, [2, 2, 3, 3, 3, 4, 4, 4, 4, 5]); });
 test('河豚沒打掉會自爆成散彈，提早擊破就不會', () => { const a = quiet(); a.p.y = 400; a.spawn('puffer', 60, 230); let peak = 0; for (let t = 0; t < 3; t += DT) { a.step(idle); peak = Math.max(peak, a.bullets.length); } assert.equal(peak, 20);
   const b = quiet(); const e = b.spawn('puffer', 60, 100); b.step(idle); b.damage(e, 99); b.step(idle); assert.equal(b.bullets.length, 0); });
-test('梭魚先停下預警再衝刺', () => { const w = quiet(); const e = w.spawn('cuda', 140, -20); let told = false; for (let t = 0; t < 2 && !e.gone; t += DT) { w.step(idle); if (e.tell) told = true; if (e.vy > 200) { assert.ok(told); return; } } assert.fail('沒有衝刺'); });
+test('梭魚先停下預警再衝刺', () => { const w = quiet(); w.p.x = 30; const e = w.spawn('cuda', 140, -20); let told = false; for (let t = 0; t < 2 && !e.gone; t += DT) { w.step(idle); if (e.tell) told = true; if (e.vy > 200) { assert.ok(told); return; } } assert.fail('沒有衝刺'); });
 test('擦彈會充能而不受傷', () => { const w = quiet(); w.shoot(w.p.x + 10, w.p.y, 0, 0); w.step(idle); assert.equal(w.grazes, 1); assert.equal(w.p.energy, 3); assert.equal(w.p.hull, 5); });
 test('關卡資料依時間排序，且不超過關卡長度', () => { for (const s of STAGES) { const t = s.waves.map(w => w[0]); assert.deepEqual(t, [...t].sort((a, b) => a - b)); assert.ok(t.at(-1) < s.len); } });
