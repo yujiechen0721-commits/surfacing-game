@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>上浮</title>
+<meta name="description" content="從一萬公尺深的海溝一路打回海面的縱向卷軸射擊遊戲">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23060916'/><circle cx='8' cy='9' r='5' fill='%23ffc95c'/><circle cx='8' cy='7' r='2.5' fill='%237cfce0'/></svg>">
+  <script type="module" crossorigin src="./assets/index-C9jE8NWc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DfR--K88.css">
+</head>
+<body>
+<aside id="gauge" aria-label="目前深度"><ol>
+  <li style="top:0">海面</li><li style="top:16.6%">透光帶</li><li style="top:33.3%"><small>−200 m</small></li><li style="top:50%">幽暗帶</li><li style="top:66.6%"><small>−4,000 m</small></li><li style="top:83.3%">深淵帶</li><li style="top:100%"><small>−10,900 m</small></li></ol>
+  <div id="needle"><span id="depth"></span><i></i></div></aside>
+<main id="mid"><div id="stage">
+  <div id="canvas"></div><div id="loading">注水中…</div>
+  <div id="hud" hidden>
+    <div class="top"><span id="hull" role="img"></span><span><span id="mult"></span><span id="score"></span> <button id="pauseb" data-a="pause" aria-label="暫停">‖</button></span></div>
+    <div id="boss" hidden><span id="bossname"></span><span id="bossbar" class="bar"><b></b></span></div>
+    <div class="bottom"><div><span id="lv"></span><span id="elabel"></span></div><span id="energy" class="bar"><b></b></span></div>
+    <button id="burst">聲納</button>
+  </div>
+  <div id="banner" role="status" hidden></div><div id="panel" hidden></div>
+</div></main>
+<aside id="help">
+  <ul><li><i class="icon" style="background-image:url(./assets/part.png)"></i><span>零件：集滿就提升火力</span></li><li><i class="icon" style="background-image:url(./assets/repair.png)"></i><span>修復：船殼 +1</span></li><li><i class="icon" style="background-image:url(./assets/spark.png)"></i><span>磷光：聲納能量</span></li></ul>
+  <dl><dt>方向鍵</dt><dd>移動（WASD 也行）</dd><dt>空白鍵</dt><dd>聲納：清彈並穿透敵人</dd><dt>Shift</dt><dd>慢速，顯示要害</dd><dt>P</dt><dd>暫停</dd></dl>
+  <p>魚雷會自動發射。讓子彈貼身擦過，聲納充得更快。</p>
+  <div class="toggles"><button data-t="sfx"></button><button data-t="music"></button></div>
+</aside>
+</body>
+</html>
